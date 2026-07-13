@@ -1,6 +1,6 @@
 ---
 name: frontend-a11y
-description: Use when generating or reviewing HTML frontend code, to catch common WCAG accessibility gaps — missing form labels, unlabeled buttons/icons, missing alt text, poor focus/keyboard handling, insufficient color contrast, missing ARIA states. Trigger whenever writing or editing UI markup, not just when accessibility is explicitly mentioned.
+description: Use when generating or reviewing HTML or React frontend code, to catch common WCAG accessibility gaps. Trigger whenever writing or editing UI markup or React JSX, not just when accessibility is explicitly mentioned.
 ---
 
 ## Checklist

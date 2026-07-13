@@ -4,7 +4,7 @@ ARG TEST_DIR
 
 ENV DISABLE_AUTOUPDATER=1
 
-RUN apt-get update && apt-get install -y git procps curl rsync \
+RUN apt-get update && apt-get install -y git procps curl rsync jq \
 	&& npm install -g @anthropic-ai/claude-code
 
 RUN useradd -m -u 1001 claude
@@ -24,7 +24,14 @@ RUN mkdir -p /home/claude/.claude && \
 WORKDIR /work
 COPY ./skills /home/claude/.claude/skills
 COPY ./tests/entrypoint.sh /entrypoint.sh
-COPY ./tests/${TEST_DIR}/template/ /template
+COPY --chown=claude:claude ./tests/${TEST_DIR}/template/ /template
+
+# Install dependencies at build time, while the image still has normal
+# internet access. This bakes node_modules into the image so nothing at
+# container runtime needs to reach npm's registry, which the egress
+# allowlist otherwise blocks.
+RUN if [ -f /template/package.json ]; then cd /template && npm install --no-audit --no-fund; fi
+
 COPY ./tests/${TEST_DIR}/PROMPT.md /evaluation/PROMPT.md
 COPY ./tests/${TEST_DIR}/RUBRIC.md /evaluation/RUBRIC.md
 
