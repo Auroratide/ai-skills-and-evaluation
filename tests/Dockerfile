@@ -28,6 +28,4 @@ COPY ./tests/${TEST_DIR}/template/ /template
 COPY ./tests/${TEST_DIR}/PROMPT.md /evaluation/PROMPT.md
 COPY ./tests/${TEST_DIR}/RUBRIC.md /evaluation/RUBRIC.md
 
-ENV CLAUDE_CODE_OAUTH_TOKEN=""
-
 ENTRYPOINT ["/entrypoint.sh"]
