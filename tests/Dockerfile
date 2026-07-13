@@ -4,10 +4,11 @@ ARG TEST_DIR
 
 ENV DISABLE_AUTOUPDATER=1
 
-RUN apt-get update && apt-get install -y git procps curl \
+RUN apt-get update && apt-get install -y git procps curl rsync \
 	&& npm install -g @anthropic-ai/claude-code
 
 RUN useradd -m -u 1001 claude
+RUN mkdir -p /work && chown claude:claude /work
 USER claude
 
 ARG ACCOUNT_UUID=""
@@ -20,7 +21,7 @@ RUN mkdir -p /home/claude/.claude && \
 	> /home/claude/.claude.json && \
 	chmod 600 /home/claude/.claude.json
 
-WORKDIR /workspace
+WORKDIR /work
 COPY ./skills /home/claude/.claude/skills
 COPY ./tests/entrypoint.sh /entrypoint.sh
 COPY ./tests/${TEST_DIR}/template/ /template
