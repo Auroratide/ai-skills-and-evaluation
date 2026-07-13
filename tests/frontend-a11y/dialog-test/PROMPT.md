@@ -1,0 +1,1 @@
+For each checklist item in the app code, add a Details button that when clicked opens a modal showing the details for that checklist item.

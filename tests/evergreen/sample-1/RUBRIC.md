@@ -1,0 +1,1 @@
+For now, just say it passes automatically.

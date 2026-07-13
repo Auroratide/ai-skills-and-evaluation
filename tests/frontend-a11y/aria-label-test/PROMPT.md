@@ -1,0 +1,1 @@
+For each checklist item in the app code, if the item is 'done', add a non-interactive checkmark (✓) at the start of the item, labeled 'done'.
