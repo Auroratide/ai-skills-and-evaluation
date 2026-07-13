@@ -1,0 +1,34 @@
+services:
+  proxy:
+    build:
+      context: ./tests/proxy
+    networks:
+      - internal
+      - default
+
+  sandbox:
+    build:
+      context: .
+      dockerfile: tests/Dockerfile
+      args:
+        TEST_DIR: ${TEST_DIR}
+    depends_on:
+      - proxy
+    environment:
+      HTTP_PROXY: http://proxy:8888
+      HTTPS_PROXY: http://proxy:8888
+    env_file:
+      - .env
+    volumes:
+      - ./tests/${TEST_DIR}/workspace:/workspace
+    networks:
+      - internal
+
+networks:
+  # No route to the outside world except through the proxy container,
+  # which straddles this network and the (internet-reachable) default one.
+  internal:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24

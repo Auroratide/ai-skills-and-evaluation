@@ -2,8 +2,12 @@ TEST_DIR=$1
 
 set -euo pipefail
 
-export $(grep -v '^#' .env | xargs) && docker build -t "$TEST_DIR" -f "tests/Dockerfile" --build-arg TEST_DIR="$TEST_DIR" .
-docker run --rm --env-file .env -v "$(pwd)/tests/$TEST_DIR/workspace:/workspace" "$TEST_DIR"
+export $(grep -v '^#' .env | xargs)
+export TEST_DIR
+
+docker compose build
+docker compose run --rm sandbox
+docker compose down
 
 GRADE_FILE="tests/$TEST_DIR/workspace/results/GRADE.md"
 
