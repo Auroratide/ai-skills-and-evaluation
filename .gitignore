@@ -1,4 +1,4 @@
-workspace/
+workspace*/
 node_modules/
 
 .env

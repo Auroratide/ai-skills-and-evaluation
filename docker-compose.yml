@@ -12,6 +12,7 @@ services:
       dockerfile: tests/Dockerfile
       args:
         TEST_DIR: ${TEST_DIR}
+        ABLATE_SKILL: ${ABLATE_SKILL:-}
     depends_on:
       - proxy
     environment:
@@ -20,7 +21,7 @@ services:
     env_file:
       - .env
     volumes:
-      - ./tests/${TEST_DIR}/workspace:/workspace
+      - ./tests/${TEST_DIR}/${WORKSPACE_DIR:-workspace}:/workspace
     networks:
       - internal
 

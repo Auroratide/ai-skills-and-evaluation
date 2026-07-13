@@ -1,6 +1,7 @@
 FROM node:24-slim
 
 ARG TEST_DIR
+ARG ABLATE_SKILL=""
 
 ENV DISABLE_AUTOUPDATER=1
 
@@ -22,7 +23,13 @@ RUN mkdir -p /home/claude/.claude && \
 	chmod 600 /home/claude/.claude.json
 
 WORKDIR /work
-COPY ./skills /home/claude/.claude/skills
+COPY --chown=claude:claude ./skills /home/claude/.claude/skills
+
+# For ablation runs: strip the skill under test out of the image entirely,
+# so the model structurally cannot discover or invoke it. This is a real
+# negative control, unlike asking the model not to use a skill it can see.
+RUN if [ -n "$ABLATE_SKILL" ]; then rm -rf "/home/claude/.claude/skills/$ABLATE_SKILL"; fi
+
 COPY ./tests/entrypoint.sh /entrypoint.sh
 COPY --chown=claude:claude ./tests/${TEST_DIR}/template/ /template
 
